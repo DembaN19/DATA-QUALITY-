@@ -1,0 +1,213 @@
+2025-12-12 10:53:29 - INFO - Start timestamp: 2025-12-12 10:53:29.993483
+2025-12-12 10:53:30 - INFO - Using schema: dq_governance and table: anomalies_data_quality_full
+2025-12-12 10:53:30 - INFO - Successfully connected to the database.
+2025-12-12 10:53:30 - INFO - Starting truncate pipeline
+2025-12-12 10:53:30 - INFO - Truncating table dq_governance.anomalies_data_quality_full
+2025-12-12 10:53:30 - INFO - Successfully truncated dq_governance.anomalies_data_quality_full
+2025-12-12 10:53:30 - INFO - Truncating table dq_governance.anomalies_data_quality_tiers_full
+2025-12-12 10:53:30 - INFO - Successfully truncated dq_governance.anomalies_data_quality_tiers_full
+2025-12-12 10:53:30 - INFO - Finished truncate pipeline
+2025-12-12 10:53:30 - INFO - Successfully connected to the database.
+2025-12-12 10:53:30 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/customers/tiers_cust_country.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:30 - INFO - Our query -- country = vide
+select *
+from database_name.schema_name.DimCustomer dc 
+where CountryRegionCode is null or CountryRegionCode = ''
+AND blocked = 0
+2025-12-12 10:53:30 - INFO - Successfully connected to the database.
+2025-12-12 10:53:30 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/customers/tiers_cust_postal.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:30 - INFO - Our query -- code postal = vide
+SELECT * 
+FROM database_name.schema_name.DimCustomer dc
+WHERE PostCode IS NULL
+   OR LTRIM(RTRIM(PostCode)) = ''               -- vide ou uniquement espaces
+   OR PATINDEX('%[0-9A-Za-z]%', PostCode) = 0  -- pas d'alphanumérique
+   OR PostCode like '%[A-Za-z]%'
+AND blocked = 0
+AND CountryRegionCode = 'FR'
+2025-12-12 10:53:30 - INFO - Successfully connected to the database.
+2025-12-12 10:53:30 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/customers/tiers_cust_siret.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:32 - INFO - Our query -- siret/tva = vide
+SELECT *
+FROM database_name.schema_name.DimCustomer dc 
+WHERE (
+    (SirenSiret IS NULL OR SirenSiret = '' OR LEN(SirenSiret) NOT IN (9, 14))
+    AND CountryRegionCode = 'FR'
+)
+AND blocked = 0
+
+2025-12-12 10:53:32 - INFO - Successfully connected to the database.
+2025-12-12 10:53:32 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/customers/tiers_cust_vat.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:38 - INFO - Our query SELECT *
+FROM database_name.schema_name.DimCustomer dc 
+WHERE VATRegistrationNo IS NULL OR VATRegistrationNo = ''
+AND blocked = 0
+
+2025-12-12 10:53:38 - INFO - Successfully connected to the database.
+2025-12-12 10:53:38 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/customers/tiers_cust_vendor.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:38 - INFO - Our query select *
+from database_name.schema_name.DimCustomer dc 
+where SalesPersonCode is null or SalesPersonCode = ''
+AND blocked = 0
+2025-12-12 10:53:38 - INFO - Successfully connected to the database.
+2025-12-12 10:53:38 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/vendors/tiers_vendor_cat.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:38 - INFO - Our query -- cat /ss cat = vide
+
+SELECT *
+FROM database_name.schema_name.DimVendor dv 
+WHERE CategoryCode IS NULL or CategoryCode = ''
+and vendorpostinggroup   not in  ('SAL','SALARIES','SALARIE')
+
+2025-12-12 10:53:38 - INFO - Successfully connected to the database.
+2025-12-12 10:53:38 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/vendors/tiers_vendors_sscat.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:38 - INFO - Our query SELECT *
+FROM database_name.schema_name.DimVendor dv 
+WHERE SubCategoryCode IS NULL or SubCategoryCode = ''
+and vendorpostinggroup   not in  ('SAL','SALARIES','SALARIE')
+
+2025-12-12 10:53:38 - INFO - Successfully connected to the database.
+2025-12-12 10:53:38 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/vendors/tiers_vendor_country.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:38 - INFO - Our query SELECT *
+FROM database_name.schema_name.DimVendor dv
+where CountryRegionCode is null or CountryRegionCode = ''
+and vendorpostinggroup   not in  ('SAL','SALARIES','SALARIE')
+
+2025-12-12 10:53:38 - INFO - Successfully connected to the database.
+2025-12-12 10:53:38 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/vendors/tiers_vendor_postal.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:39 - INFO - Our query -- code postal = vide
+
+select *
+from database_name.schema_name.DimVendor dv
+WHERE PostCode IS NULL
+   OR LTRIM(RTRIM(PostCode)) = ''               -- vide ou uniquement espaces
+   OR PATINDEX('%[0-9A-Za-z]%', PostCode) = 0  -- pas d'alphanumérique
+   OR PostCode like '%[A-Za-z]%'
+and vendorpostinggroup   not in  ('SAL','SALARIES','SALARIE')
+and countryregioncode = 'FR'
+
+2025-12-12 10:53:39 - INFO - Successfully connected to the database.
+2025-12-12 10:53:39 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/vendors/tiers_vendor_siret.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:39 - INFO - Our query -- siret/tva = vide
+SELECT *
+FROM database_name.schema_name.DimVendor dv 
+WHERE (
+    (SirenSiret IS NULL OR SirenSiret = '' OR LEN(SirenSiret) NOT IN (9, 14))
+    AND CountryRegionCode = 'FR'
+)
+
+and vendorpostinggroup   not in  ('SAL','SALARIES','SALARIE')
+
+2025-12-12 10:53:39 - INFO - Successfully connected to the database.
+2025-12-12 10:53:39 - INFO - Query <_io.TextIOWrapper name='./sql/Auxiliaires/vendors/tiers_vendor_vat.sql' mode='r' encoding='UTF-8'> has been opened successfully!
+2025-12-12 10:53:39 - INFO - Our query SELECT *
+FROM database_name.schema_name.DimVendor dv  
+WHERE VATRegistrationNo IS NULL OR VATRegistrationNo = ''
+and vendorpostinggroup   not in  ('SAL','SALARIES','SALARIE')
+
+2025-12-12 10:53:39 - INFO - Starting reload pipeline
+2025-12-12 10:53:39 - INFO - Processing DimCustomer - Missing Country
+2025-12-12 10:53:39 - INFO - Batch 1: Inserted 324 rows
+2025-12-12 10:53:39 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 324 at 2025-12-12 10:53:39.392603
+2025-12-12 10:53:39 - INFO - Inserted 324 anomalies for DimCustomer - Missing Country
+2025-12-12 10:53:39 - INFO - Processing DimCustomer - Missing PostCode
+2025-12-12 10:53:40 - INFO - Batch 1: Inserted 1676 rows
+2025-12-12 10:53:40 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 1676 at 2025-12-12 10:53:40.404326
+2025-12-12 10:53:40 - INFO - Inserted 1676 anomalies for DimCustomer - Missing PostCode
+2025-12-12 10:53:40 - INFO - Processing DimCustomer - Missing/Invalid SIREN
+2025-12-12 10:53:45 - INFO - Batch 1: Inserted 5000 rows
+2025-12-12 10:53:48 - INFO - Batch 2: Inserted 5000 rows
+2025-12-12 10:53:50 - INFO - Batch 3: Inserted 5000 rows
+2025-12-12 10:53:53 - INFO - Batch 4: Inserted 5000 rows
+2025-12-12 10:53:55 - INFO - Batch 5: Inserted 5000 rows
+2025-12-12 10:53:58 - INFO - Batch 6: Inserted 5000 rows
+2025-12-12 10:54:00 - INFO - Batch 7: Inserted 4716 rows
+2025-12-12 10:54:00 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 34716 at 2025-12-12 10:54:00.829122
+2025-12-12 10:54:00 - INFO - Inserted 34716 anomalies for DimCustomer - Missing/Invalid SIREN
+2025-12-12 10:54:00 - INFO - Processing DimCustomer - Missing/Invalid TVA
+2025-12-12 10:54:12 - INFO - Batch 1: Inserted 5000 rows
+2025-12-12 10:54:15 - INFO - Batch 2: Inserted 5000 rows
+2025-12-12 10:54:17 - INFO - Batch 3: Inserted 5000 rows
+2025-12-12 10:54:20 - INFO - Batch 4: Inserted 5000 rows
+2025-12-12 10:54:22 - INFO - Batch 5: Inserted 5000 rows
+2025-12-12 10:54:24 - INFO - Batch 6: Inserted 5000 rows
+2025-12-12 10:54:27 - INFO - Batch 7: Inserted 5000 rows
+2025-12-12 10:54:29 - INFO - Batch 8: Inserted 5000 rows
+2025-12-12 10:54:32 - INFO - Batch 9: Inserted 5000 rows
+2025-12-12 10:54:34 - INFO - Batch 10: Inserted 5000 rows
+2025-12-12 10:54:36 - INFO - Batch 11: Inserted 5000 rows
+2025-12-12 10:54:39 - INFO - Batch 12: Inserted 5000 rows
+2025-12-12 10:54:41 - INFO - Batch 13: Inserted 5000 rows
+2025-12-12 10:54:44 - INFO - Batch 14: Inserted 5000 rows
+2025-12-12 10:54:46 - INFO - Batch 15: Inserted 5000 rows
+2025-12-12 10:54:49 - INFO - Batch 16: Inserted 5000 rows
+2025-12-12 10:54:51 - INFO - Batch 17: Inserted 5000 rows
+2025-12-12 10:54:53 - INFO - Batch 18: Inserted 5000 rows
+2025-12-12 10:54:56 - INFO - Batch 19: Inserted 5000 rows
+2025-12-12 10:54:58 - INFO - Batch 20: Inserted 5000 rows
+2025-12-12 10:55:01 - INFO - Batch 21: Inserted 5000 rows
+2025-12-12 10:55:04 - INFO - Batch 22: Inserted 5000 rows
+2025-12-12 10:55:06 - INFO - Batch 23: Inserted 4532 rows
+2025-12-12 10:55:06 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 114532 at 2025-12-12 10:55:06.821628
+2025-12-12 10:55:06 - INFO - Inserted 114532 anomalies for DimCustomer - Missing/Invalid TVA
+2025-12-12 10:55:06 - INFO - Processing DimCustomer - Missing SalesPersonCode
+2025-12-12 10:55:14 - INFO - Batch 1: Inserted 5000 rows
+2025-12-12 10:55:16 - INFO - Batch 2: Inserted 5000 rows
+2025-12-12 10:55:17 - INFO - Batch 3: Inserted 784 rows
+2025-12-12 10:55:17 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 10784 at 2025-12-12 10:55:17.002250
+2025-12-12 10:55:17 - INFO - Inserted 10784 anomalies for DimCustomer - Missing SalesPersonCode
+2025-12-12 10:55:17 - INFO - Processing DimVendor - Missing Category
+2025-12-12 10:55:19 - INFO - Batch 1: Inserted 5000 rows
+2025-12-12 10:55:20 - INFO - Batch 2: Inserted 734 rows
+2025-12-12 10:55:20 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 5734 at 2025-12-12 10:55:20.161690
+2025-12-12 10:55:20 - INFO - Inserted 5734 anomalies for DimVendor - Missing Category
+2025-12-12 10:55:20 - INFO - Processing DimVendor - Missing SubCategory
+2025-12-12 10:55:22 - INFO - Batch 1: Inserted 4992 rows
+2025-12-12 10:55:22 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 4992 at 2025-12-12 10:55:22.935727
+2025-12-12 10:55:22 - INFO - Inserted 4992 anomalies for DimVendor - Missing SubCategory
+2025-12-12 10:55:22 - INFO - Processing DimVendor - Missing Country
+2025-12-12 10:55:22 - INFO - Batch 1: Inserted 102 rows
+2025-12-12 10:55:22 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 102 at 2025-12-12 10:55:22.988916
+2025-12-12 10:55:22 - INFO - Inserted 102 anomalies for DimVendor - Missing Country
+2025-12-12 10:55:22 - INFO - Processing DimVendor - Missing PostCode
+2025-12-12 10:55:24 - INFO - Batch 1: Inserted 1275 rows
+2025-12-12 10:55:24 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 1275 at 2025-12-12 10:55:24.309015
+2025-12-12 10:55:24 - INFO - Inserted 1275 anomalies for DimVendor - Missing PostCode
+2025-12-12 10:55:24 - INFO - Processing DimVendor - Missing/Invalid SIREN
+2025-12-12 10:55:25 - INFO - Batch 1: Inserted 1143 rows
+2025-12-12 10:55:25 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 1143 at 2025-12-12 10:55:25.597645
+2025-12-12 10:55:25 - INFO - Inserted 1143 anomalies for DimVendor - Missing/Invalid SIREN
+2025-12-12 10:55:25 - INFO - Processing DimVendor - Missing/Invalid TVA
+2025-12-12 10:55:26 - INFO - Batch 1: Inserted 2103 rows
+2025-12-12 10:55:26 - INFO - Data insertion completed on dq_governance.anomalies_data_quality_full. Total rows inserted: 2103 at 2025-12-12 10:55:26.821577
+2025-12-12 10:55:26 - INFO - Inserted 2103 anomalies for DimVendor - Missing/Invalid TVA
+2025-12-12 10:55:26 - INFO - Detected and inserted 177381 total anomalies
+2025-12-12 10:55:26 - INFO - Starting details processing for 177381 new anomalies
+2025-12-12 10:55:26 - INFO - Processing details for 162032 customer and 15349 vendor anomalies
+2025-12-12 10:55:29 - INFO - Processed 162032 customer anomalies in one query
+2025-12-12 10:55:30 - INFO - Processed 15349 vendor anomalies in one query
+2025-12-12 10:55:30 - INFO - Length of tiers_df: 177586
+2025-12-12 10:55:30 - INFO - Found 177586 tiers details
+2025-12-12 10:55:31 - INFO - Generated 177586 unique IDs for tiers details
+2025-12-12 10:55:38 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:55:43 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:55:48 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:55:55 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:56:05 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:56:15 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:56:24 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:56:29 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:56:36 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:56:41 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:56:47 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:56:59 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:57:06 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:57:15 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:57:23 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:57:29 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:57:38 - INFO - Inserted batch of 10000 tiers details
+2025-12-12 10:57:42 - INFO - Inserted batch of 7586 tiers details
+2025-12-12 10:57:42 - INFO - Successfully inserted 177586 tiers details
+2025-12-12 10:57:43 - INFO - Finished details processing
+2025-12-12 10:57:43 - INFO - Finished reload pipeline
+2025-12-12 10:57:43 - INFO - Traitement finished timestamp: 2025-12-12 10:57:43.189655
+2025-12-12 10:57:43 - INFO - Duration job: 0h:4m:13s

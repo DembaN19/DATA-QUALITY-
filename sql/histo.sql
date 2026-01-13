@@ -1,0 +1,2 @@
+select * 
+from database_name.dq_governance.anomalies_data_quality_tiers_full

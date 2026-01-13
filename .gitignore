@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+data/
+*.TXT
+*.env
+*.txt
+*.sh
